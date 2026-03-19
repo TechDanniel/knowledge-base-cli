@@ -1,0 +1,10 @@
+packages:
+  - 'packages/*'
+
+overrides:
+  "@types/node" : "catalog:"
+  "typescript" : "catalog:"
+
+catalog:
+  "@types/node": "25.0.9"
+  "typescript": "5.9.3"

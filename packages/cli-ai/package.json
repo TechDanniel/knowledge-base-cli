@@ -1,0 +1,40 @@
+{
+  "name": "@knowledge-base/cli-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "description": "ai只能总结问答工具",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechDanniel/knowledge-base-cli.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "knowledge-base",
+    "knowledge-base-cli",
+    "cli-ai",
+    "ai-summarize"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "esbuild src/index.ts --bundle --packages=external --platform=node --format=esm --target=node18 --outfile=dist/index.js --sourcemap --watch",
+    "build": "esbuild src/index.ts --bundle --packages=external --platform=node --format=esm --target=node18 --outfile=dist/index.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "consola": "^3.4.2",
+    "fs-extra": "^11.3.3",
+    "openai": "^6.31.0"
+  }
+}

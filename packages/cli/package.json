@@ -1,0 +1,46 @@
+{
+  "name": "@knowledge-base/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "快速构建知识库命令工具",
+  "main": "dist/bin/index.js",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=8"
+  },
+  "keywords": [
+    "knowledge-base-cli",
+    "@knowledge-base-cli",
+    "knowledge"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TechDanniel/knowledge-base-cli.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bin": {
+    "knowledge-base": "./dist/bin/index.js"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "esbuild src/bin/index.ts --bundle --packages=external --platform=node --format=esm --target=node18 --outfile=dist/bin/index.js --sourcemap --watch --banner:js=\"#!/usr/bin/env node\" --external:@knowledge-base/cli-ai",
+    "build": "esbuild src/bin/index.ts --bundle --packages=external --platform=node --format=esm --target=node18 --outfile=dist/bin/index.js --banner:js=\"#!/usr/bin/env node\" --external:@knowledge-base/cli-ai"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "boxen": "^8.0.1",
+    "citty": "^0.1.6",
+    "consola": "^3.4.2",
+    "execa": "^9.6.1",
+    "fs-extra": "^11.3.3",
+    "gradient-string": "^3.0.0",
+    "progress-estimator": "^0.3.1"
+  }
+}
