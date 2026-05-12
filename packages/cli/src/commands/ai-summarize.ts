@@ -3,7 +3,7 @@ import { resolve } from 'path'
 import { consola } from 'consola'
 import { loadAiPlugin } from '../utils/ai-plugin.js'
 
-function pickStringArg(value: unknown, fallback?: string) {
+function pickStringArg(value: unknown, fallback: string = '.') {
   if (typeof value === 'string') return value
   if (Array.isArray(value) && typeof value[0] === 'string') return value[0]
   return fallback
@@ -48,6 +48,9 @@ export default defineCommand({
     const targetInput = pickStringArg(args.target, 'generic')
 
     const plugin = await loadAiPlugin({ cwd, autoInstall: Boolean(args.install) })
+    if (!plugin || typeof plugin.summarizeFromFile !== 'function') {
+      throw new Error('AI 插件未提供 summarizeFromFile，请升级 @knowledge-base/cli-ai。')
+    }
     await plugin.summarizeFromFile({
       cwd,
       file: fileInput,

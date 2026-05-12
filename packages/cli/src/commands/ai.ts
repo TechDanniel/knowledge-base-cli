@@ -1,5 +1,6 @@
 import { defineCommand } from 'citty'
 import summarize from './ai-summarize.js'
+import index from './ai-index.js'
 
 export default defineCommand({
   meta: {
@@ -7,7 +8,8 @@ export default defineCommand({
     description: 'AI 能力（通过可选插件提供）'
   },
   subCommands: {
-    summarize
+    summarize,
+    index
   }
 })
 

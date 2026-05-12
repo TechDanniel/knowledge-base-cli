@@ -50,7 +50,7 @@ export const downLoadTemplate = async (gitUrl:string,targetDir:string) => {
     const welcomeMessage = gradientString(['cyan', 'magenta']).multiline(`
     Hello! 欢迎使用 knowledge-base-cli 创建您的知识库项目！
     🚀 一站式前端工程化工具
-    📚 文档地址：https://knowledge-base.cn
+    📚 轻松构建您的知识库
     `); 
     console.log(boxen(welcomeMessage,{
         padding:1,

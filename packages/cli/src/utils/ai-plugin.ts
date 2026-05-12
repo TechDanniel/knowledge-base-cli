@@ -9,13 +9,20 @@ import { pathToFileURL } from 'url'
 const AI_PLUGIN_PKG = '@knowledge-base/cli-ai'
 
 export interface CliAiPluginModule {
-  summarizeFromFile(options: { cwd: string; file: string; target: string }): Promise<void>
+  summarizeFromFile?: (options: { cwd: string; file: string; target: string }) => Promise<void>
+  indexFromPath?: (options: {
+    cwd: string
+    input: string
+    outDir: string
+    maxChars?: number
+    overlapChars?: number
+    keepCodeBlocks?: boolean
+  }) => Promise<void>
 }
 
 export async function loadAiPlugin(options: { cwd: string; autoInstall: boolean }): Promise<CliAiPluginModule> {
   try {
     const mod = (await importFromCwd(options.cwd, AI_PLUGIN_PKG)) as unknown as CliAiPluginModule
-    assertPluginShape(mod)
     return mod
   } catch (err) {
     if (!isModuleNotFound(err)) {
@@ -37,14 +44,7 @@ export async function loadAiPlugin(options: { cwd: string; autoInstall: boolean 
     await installAiPlugin(options.cwd)
 
     const mod = (await importFromCwd(options.cwd, AI_PLUGIN_PKG)) as unknown as CliAiPluginModule
-    assertPluginShape(mod)
     return mod
-  }
-}
-
-function assertPluginShape(mod: CliAiPluginModule) {
-  if (!mod || typeof mod.summarizeFromFile !== 'function') {
-    throw new Error(`AI 插件 ${AI_PLUGIN_PKG} 加载成功，但导出不符合预期（缺少 summarizeFromFile）。`)
   }
 }
 

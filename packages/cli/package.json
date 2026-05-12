@@ -32,6 +32,7 @@
     "build": "esbuild src/bin/index.ts --bundle --packages=external --platform=node --format=esm --target=node18 --outfile=dist/bin/index.js --banner:js=\"#!/usr/bin/env node\" --external:@knowledge-base/cli-ai"
   },
   "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
     "esbuild": "^0.25.0"
   },
   "dependencies": {

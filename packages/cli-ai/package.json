@@ -30,11 +30,13 @@
     "build": "esbuild src/index.ts --bundle --packages=external --platform=node --format=esm --target=node18 --outfile=dist/index.js"
   },
   "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
     "esbuild": "^0.25.0"
   },
   "dependencies": {
+    "@openrouter/sdk": "^0.9.11",
     "consola": "^3.4.2",
     "fs-extra": "^11.3.3",
-    "openai": "^6.31.0"
+    "progress-estimator": "^0.3.1"
   }
 }

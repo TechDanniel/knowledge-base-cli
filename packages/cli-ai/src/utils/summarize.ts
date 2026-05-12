@@ -5,41 +5,36 @@ import type {
     AiClient,
     OpenAICompatibleClientOptions,
 } from '@/types'
+import { OpenRouter } from '@openrouter/sdk';
+import createLogger from 'progress-estimator'
 
-import OpenAI from 'openai';
-
-export function buildSystemPrompt(target: SummarizeTarget, language: SummarizeRequest['language']) {
-	const lang = language ?? 'zh-CN'
+export function buildSystemPrompt(target: SummarizeTarget) {
 	if (target === 'generic') {
-		return lang === 'zh-CN'
-			? '你是一个专业的技术文档助手。请为用户提供的内容生成简洁、结构化的摘要。要求：1) 保留关键信息与结论；2) 不要编造不存在的细节；3) 控制在 8-12 句以内；4) 适当使用小标题。'
-			: 'You are a technical documentation assistant. Produce a concise, structured summary of the provided content. Requirements: (1) keep key information and conclusions, (2) do not invent details, (3) keep it within 8-12 sentences, (4) use short headings when appropriate.'
+		return '你是一个专业的技术文档助手。请为用户提供的内容生成简洁、结构化的摘要。要求：1) 保留关键信息与结论；2) 不要编造不存在的细节；3) 控制在 8-12 句以内；4) 适当使用小标题。'
+			
 	}
-	return lang === 'zh-CN' ? '请生成简洁摘要。' : 'Produce a concise summary.'
+	return '请生成简洁摘要。'
 }
 
 export function createOpenAICompatibleClient(options: OpenAICompatibleClientOptions): AiClient {
 	return {
 		async summarize(request: SummarizeRequest): Promise<SummarizeResult> {
-			const system = buildSystemPrompt(request.target, request.language)
+			const system = buildSystemPrompt(request.target)
 
-            const client = new OpenAI({
-                apiKey: options.apiKey,
-                baseURL: options.baseUrl,
-                defaultHeaders: {
-                    'User-Agent': 'claude-code',
-                },
-            });
+      const client = new OpenRouter({
+        apiKey: options.apiKey,
+      });
 
-            const res = await client.chat.completions.create({
-                model: options.model,
-                messages: [
-                    { role: 'system', content: system },
-                    { role: 'user', content: request.content },
-                ],
-                temperature: 0.7,
-                max_tokens: 1024,
-            });
+			const res = await client.chat.send({
+				chatGenerationParams: {
+					model: options.model,
+					stream: false,
+					messages: [
+						{ role: 'system', content: system },
+						{ role: 'user', content: request.content }
+					]
+				}
+			})
 
 			if (!res.choices || res.choices.length === 0) {
 				throw new Error(
@@ -76,4 +71,24 @@ export function formatBlockquote(text: string) {
 
 export function ensureLf(text: string) {
 	return text.replace(/\r\n/g, '\n')
+}
+
+export function awaitModel(){
+  const modelLogger = createLogger({
+    spinner: {
+      interval: 140,
+      frames: ['🤖 ', '💭 ']
+    }
+  })
+  return modelLogger
+}
+
+export function awaitWrite(){
+  const writeLogger = createLogger({
+		spinner: {
+			interval: 140,
+			frames: ['📝 ', '💾 ']
+		}
+	})
+  return writeLogger
 }

@@ -4,6 +4,7 @@ packages:
 overrides:
   "@types/node" : "catalog:"
   "typescript" : "catalog:"
+  "sharp": "0.34.5"
 
 catalog:
   "@types/node": "25.0.9"

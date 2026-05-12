@@ -18,7 +18,11 @@
     "typescript": "catalog:"
   },
   "dependencies": {
-    "@knowledge-base/cli": "file:packages\\cli\\knowledge-base-cli-1.0.0.tgz",
     "progress-estimator": "^0.3.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp"
+    ]
   }
 }
