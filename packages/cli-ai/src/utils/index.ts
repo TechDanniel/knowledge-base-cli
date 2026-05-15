@@ -9,7 +9,6 @@ export {
 export {
 	chunkMarkdown,
 	createOpenAIEmbeddingClient,
-	indexMarkdownToKnowledgeBase,
 	writeKnowledgeBase
 } from './indexing'
 
