@@ -1,6 +1,6 @@
 {
   "name": "@knowledge-base/cli-ai",
-  "version": "1.0.0",
+  "version": "1.0.1-beta.0",
   "type": "module",
   "main": "dist/index.js",
   "description": "ai只能总结问答工具",
