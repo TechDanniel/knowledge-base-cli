@@ -1,6 +1,6 @@
 {
   "name": "@knowledge-base/cli",
-  "version": "1.0.0",
+  "version": "1.0.1-beta.0",
   "type": "module",
   "description": "快速构建知识库命令工具",
   "main": "dist/bin/index.js",
